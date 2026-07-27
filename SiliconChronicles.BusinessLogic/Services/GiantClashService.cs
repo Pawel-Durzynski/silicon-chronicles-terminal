@@ -50,7 +50,7 @@ namespace SiliconChronicles.BusinessLogic.Services
             var selectionPrompt = new SelectionPrompt<ComputerItem>()
                 .Title(title)
                 .UseConverter(item => item.Name)
-                .PageSize(10)
+                .PageSize(20)
                 .MoreChoicesText("[grey](move down to reveal)[/]");
             var backOption = new ComputerItem { Id = Guid.Empty, Name = "Back to Main Menu" };
             selectionPrompt.AddChoices([backOption]);

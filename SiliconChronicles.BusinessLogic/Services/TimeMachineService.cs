@@ -17,32 +17,24 @@ namespace SiliconChronicles.BusinessLogic.Services
 
                 var historyData = ComputerHistoryData.GetHistoryByYear();
 
-                var selectionPrompt = new SelectionPrompt<ComputerItem>()
+                var selectionPrompt = new SelectionPrompt<FactItem>()
                     .Title("TIME MACHINE")
-                    .UseConverter(item => item.Name);
+                    .UseConverter(item => item.Name)
+                    .PageSize(20)
+                    .MoreChoicesText("[grey](move down to reveal)[/]");
                 
-                var backOption = new ComputerItem { Id = Guid.Empty, Name = "Back to Main Menu" };
+                var backOption = new FactItem { Id = Guid.Empty, Name = "Back to Main Menu" };
                 selectionPrompt.AddChoices([backOption]);
 
                 foreach (var yearGroup in historyData.OrderBy(x => x.Key))
                 {
                     var yearData = yearGroup.Value;
-                    var allItems = new List<ComputerItem>();
+                    var allItems = new List<FactItem>();
 
-                    allItems.AddRange(yearData.Computers);
-
-                    foreach (var fact in yearData.Facts)
-                    {
-                        allItems.Add(new ComputerItem
-                        {
-                            Id = fact.Id,
-                            Name = fact.Name,
-                            Description = fact.Description
-                        });
-                    }
+                    allItems.AddRange(yearData.Item);
 
                     selectionPrompt.AddChoiceGroup(
-                        new ComputerItem { Id = Guid.Empty, Name = yearGroup.Key.ToString() },
+                        new FactItem { Id = Guid.Empty, Name = yearGroup.Key.ToString() },
                         allItems
                     );
                 }

@@ -7,7 +7,6 @@ namespace SiliconChronicles.BusinessLogic.Services
     {
         public async Task MainMenu()
         {
-
                 var menuItems = new List<string>
                 {
                     "Time Machine",
